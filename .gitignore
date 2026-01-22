@@ -1,0 +1,13 @@
+# env
+backend/.env
+
+# python cache
+__pycache__/
+*.pyc
+
+# virtual env (your backend venv folder is named ai)
+backend/ai/
+
+# node
+frontend/node_modules/
+frontend/dist/
