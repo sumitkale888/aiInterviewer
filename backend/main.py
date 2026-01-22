@@ -5,12 +5,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import google.generativeai as genai
 from typing import List, Optional
+from dotenv import load_dotenv
+
 
 # --- CONFIG ---
+load_dotenv()
 
-GEMINI_API_KEY = "AIzaSyDIHTc0iZXrQ2xJdOa8eonEevKRxkbGU1w"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not GEMINI_API_KEY:
+    raise ValueError("❌ GEMINI_API_KEY not found in .env file")
 
 genai.configure(api_key=GEMINI_API_KEY)
+
 
 # --- MODEL SELECTION & DEBUGGING ---
 
@@ -66,7 +73,7 @@ def generate_interview_response(role, level, user_message, history):
     ai_question_count = len([msg for msg in history if msg.role == 'ai'])
     
     # 2. Define the Limit
-    MAX_QUESTIONS = 10 
+    MAX_QUESTIONS = 6
     
     # 3. Construct Context
     context_str = "\n".join([f"{msg.role}: {msg.content}" for msg in history[-10:]]) # Keep more context now
